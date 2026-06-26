@@ -90,11 +90,14 @@ Frozen result tables and figures are included only when lightweight CSV, Markdow
 ## Citation
 
 ```bibtex
-@article{li2026hcrofl,
-  title={Strict One-Shot Federated Classification via Hybrid Communication-Object Reconstruction},
-  author={Li, Ning and Li, Fei},
-  journal={Under review},
-  year={2026}
+@software{li2026hcrofl,
+  title = {Strict One-Shot Federated Classification via Hybrid Communication-Object Reconstruction},
+  author = {Li, Ning and Li, Fei},
+  year = {2026},
+  publisher = {Zenodo},
+  version = {v1.0.0},
+  doi = {10.5281/zenodo.20930970},
+  url = {https://doi.org/10.5281/zenodo.20930970}
 }
 ```
 
