@@ -1,0 +1,41 @@
+status: design_only_requires_ldam_implementation
+
+experiment:
+  name: dermamnist_resnet18_ldam_drw
+  stage: HCR-OFL-DERMA-R2-DRW-DESIGN
+
+dataset:
+  name: dermamnist
+  data_path: data/dermamnist.npz
+  download: false
+  split: {train: train, val: val, test: test}
+  input_channels: 3
+  num_classes: 7
+
+model: {backbone: resnet18, num_classes: 7, in_channels: 3, dropout: 0.2}
+
+encoder:
+  name: dermamnist_resnet18_ldam_drw
+  backbone: resnet18
+  feature_dim: 512
+  initialization: imagenet_resnet18
+  checkpoint_out: checkpoints/dermamnist_resnet18_ldam_drw_encoder.pt
+  is_oracle: false
+  uses_test_split: false
+  train_data_scope: train_only
+  checkpoint_selection: val_o4_l2_acc
+
+drw:
+  enabled: true
+  switch_epoch: 50
+
+loss:
+  ce_weight: 1.0
+  ldam_enabled: true
+  ldam_max_margin: 0.5
+  ldam_scale: 30.0
+  ldam_drw_enabled: true
+  supcon_weight: 0.03
+  center_separation_weight: 0.03
+  angular_margin_enabled: false
+  prototype_balance_weight: 0.0

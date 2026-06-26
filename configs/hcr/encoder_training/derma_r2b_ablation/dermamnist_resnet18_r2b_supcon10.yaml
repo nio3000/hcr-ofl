@@ -1,0 +1,56 @@
+experiment:
+  name: dermamnist_resnet18_r2b_supcon10
+  stage: HCR-OFL-DERMA-ENCODER-R2B
+
+dataset:
+  name: dermamnist
+  data_path: data/dermamnist.npz
+  download: false
+  split: {train: train, val: val, test: test}
+  input_channels: 3
+  num_classes: 7
+
+model: {backbone: resnet18, num_classes: 7, in_channels: 3, dropout: 0.2}
+
+encoder:
+  name: dermamnist_resnet18_r2b_supcon10
+  backbone: resnet18
+  feature_dim: 512
+  initialization: imagenet_resnet18
+  checkpoint_out: checkpoints/dermamnist_resnet18_r2b_supcon10.pt
+  is_oracle: false
+  uses_test_split: false
+  train_data_scope: train_only
+  checkpoint_selection: val_o4_l2_acc
+
+training:
+  epochs: 100
+  batch_size: 128
+  optimizer: AdamW
+  lr: 5.0e-5
+  weight_decay: 1.0e-4
+  seed: 42
+  initialization: imagenet_resnet18
+  class_balanced_sampler: true
+  weighted_ce: true
+  early_stopping: {enabled: true, patience: 20, monitor: val_o4_l2_acc, mode: max}
+  augment:
+    random_horizontal_flip: 0.5
+    random_vertical_flip: 0.2
+    random_rotation_degrees: 15
+    color_jitter: {brightness: 0.10, contrast: 0.10, saturation: 0.08, hue: 0.02}
+
+loss:
+  ce_weight: 1.0
+  class_balanced_ce: true
+  supcon_weight: 0.1
+  supcon_temperature: 0.07
+  center_separation_weight: 0.03
+  l2_feature_for_metric_loss: true
+  prototype_balance_weight: 0.0
+  angular_margin_enabled: false
+
+output:
+  checkpoint_path: checkpoints/dermamnist_resnet18_r2b_supcon10.pt
+  training_log: outputs/dermamnist_resnet18_r2b_supcon10_training_log.csv
+  summary: outputs/dermamnist_resnet18_r2b_supcon10_summary.csv

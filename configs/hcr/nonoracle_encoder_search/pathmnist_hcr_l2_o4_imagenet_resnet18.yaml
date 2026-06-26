@@ -1,0 +1,43 @@
+experiment:
+  name: pathmnist_hcr_l2_o4_imagenet_resnet18
+  seeds: [42, 52, 62]
+
+dataset:
+  name: pathmnist
+  split_type: label_skew
+  alpha: 0.1
+  num_clients: 20
+  data_path: data/pathmnist.npz
+  download: false
+
+encoder:
+  name: imagenet_resnet18
+  type: public_pretrained
+  supervision: imagenet
+  train_data_scope: public_imagenet
+  is_oracle: false
+  source: torchvision
+  checkpoint_path: ""
+
+hcr:
+  method: HCR-OFL
+  algorithm: l2_o4_lda
+  feature_mode: l2
+  l2_eps: 0.000000000001
+  statistical_object: O4
+  covariance: shared
+  shrinkage: 0.3
+  prior_temperature: 1.0
+  residual_reliability_enabled: false
+  weighted_stats_enabled: false
+  refinement_enabled: false
+  refinement_type: disabled
+  validation_selection_enabled: false
+
+model:
+  num_classes: 9
+  in_channels: 3
+
+runtime:
+  batch_size: 512
+  num_workers: 0

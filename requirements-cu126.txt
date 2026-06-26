@@ -1,0 +1,15 @@
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+torch
+torchvision
+torchaudio
+
+numpy
+pandas
+scikit-learn
+pyyaml
+tqdm
+medmnist
+Pillow
+matplotlib

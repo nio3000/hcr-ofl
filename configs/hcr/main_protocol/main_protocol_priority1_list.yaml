@@ -1,0 +1,15 @@
+stage: HCR-OFL-MAIN-PROTOCOL-R1
+description: Priority-1 official HCR-OFL main protocol configs.
+
+configs:
+  - configs/hcr/main_protocol/pathmnist_labelskew_hcr_l2_o4_feature_separable.yaml
+  - configs/hcr/main_protocol/pathmnist_quantityskew_hcr_l2_o4_feature_separable.yaml
+
+default_output:
+  results: outputs/hcr_main_protocol_results.csv
+  summary: outputs/hcr_main_protocol_summary.csv
+
+run_policy:
+  run_now: false
+  created_for_manual_execution: true
+  priority: 1

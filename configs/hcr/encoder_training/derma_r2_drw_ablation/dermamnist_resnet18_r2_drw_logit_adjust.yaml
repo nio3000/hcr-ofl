@@ -1,0 +1,29 @@
+status: design_only_requires_logit_adjustment_implementation
+experiment:
+  name: dermamnist_feature_separable_resnet18_r2_drw_logit_adjust
+  stage: HCR-OFL-DERMA-R2-DRW-ABLATION-R1
+dataset: {name: dermamnist, data_path: data/dermamnist.npz, download: false, split: {train: train, val: val, test: test}, input_channels: 3, num_classes: 7}
+model: {backbone: resnet18, num_classes: 7, in_channels: 3, dropout: 0.2}
+encoder:
+  name: dermamnist_feature_separable_resnet18_r2_drw_logit_adjust
+  backbone: resnet18
+  feature_dim: 512
+  initialization: imagenet_resnet18
+  checkpoint_out: checkpoints/dermamnist_resnet18_feature_separable_encoder_r2_drw_logit_adjust.pt
+  is_oracle: false
+  uses_test_split: false
+  train_data_scope: train_only
+  checkpoint_selection: val_o4_l2_acc
+drw:
+  enabled: true
+  switch_epoch: 50
+  stage1: {class_balanced_sampler: false, weighted_ce: false, class_balanced_ce: false, supcon_weight: 0.03, center_separation_weight: 0.03}
+  stage2: {class_balanced_sampler: false, weighted_ce: false, class_balanced_ce: false, logit_adjustment_enabled: true, logit_adjustment_tau: 1.0, supcon_weight: 0.05, center_separation_weight: 0.03}
+loss:
+  ce_weight: 1.0
+  supcon_temperature: 0.07
+  l2_feature_for_metric_loss: true
+  angular_margin_enabled: false
+  prototype_balance_weight: 0.0
+  logit_adjustment_enabled: true
+  logit_adjustment_tau: 1.0

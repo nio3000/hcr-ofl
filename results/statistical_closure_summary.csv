@@ -1,0 +1,7 @@
+scope,test,comparison,n_blocks,statistic,p_value,effect_size,ci95_low,ci95_high,conclusion
+all_dataset_alpha_seed_blocks,friedman_all_methods,all methods,80,292.8071428571427,0.0,,,,method rankings differ
+all_dataset_alpha_seed_blocks,wilcoxon_signed_rank,HCR-OFL > best baseline,80,2630.0,6.431730588118967e-07,0.6036840527383824,0.007778829953895298,0.01664432973755446,globally significant
+CIFAR-10,paired_t_and_effect_size,HCR-OFL vs best baseline,20,-inf,0.0,-inf,-0.0010999999999998789,-0.0010999999999998789,negative
+DermaMNIST,paired_t_and_effect_size,HCR-OFL vs best baseline,20,inf,0.0,inf,0.046964863345555385,0.046964863345555385,positive
+OrganAMNIST,paired_t_and_effect_size,HCR-OFL vs best baseline,20,inf,0.0,inf,0.0006434819513576606,0.0006434819513576606,positive
+PathMNIST,paired_t_and_effect_size,HCR-OFL vs best baseline,20,inf,0.0,inf,0.0023379740859863496,0.0023379740859863496,positive

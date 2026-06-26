@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{DermaMNIST optimization history. The final adopted encoder is R2-DRW switch60-fair; local-r3 candidates did not improve the primary validation criterion and are excluded from the main table.}
+\label{tab:derma-optimization-history}
+\begin{tabular}{llllll}
+\toprule
+Stage & Encoder/candidate & Val. primary & Main Acc & Adopted & Notes \\
+\midrule
+R1 & initial encoder & N/A & 71.55 & no & initial result \\
+R2 & conservative encoder & N/A & 74.11 & no & superseded \\
+R2B & balanced-focused variant & N/A & 73.17 & no & lower accuracy \\
+R3 & aggressive route & N/A & 54.86 & no & excluded \\
+R2-DRW & delayed reweighting & 77.97 & 77.21 & no & superseded \\
+R2-DRW switch60-fair & DRW-aware fair checkpoint & 78.56 & 78.40 & yes & final Derma row \\
+LOCAL-R3 candidates & local candidates & 78.46 & N/A & no & primary validation not improved \\
+\bottomrule
+\end{tabular}
+\end{table}

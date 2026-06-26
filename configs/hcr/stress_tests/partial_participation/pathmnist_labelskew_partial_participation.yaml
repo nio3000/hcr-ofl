@@ -1,0 +1,14 @@
+dataset: PathMNIST
+skew_type: label
+alpha: 0.1
+hcr_algorithm: l2_o4_lda
+feature_mode: l2
+statistical_object: O4
+refinement_enabled: false
+encoder_mode: frozen_nonoracle
+partition_seeds: [42, 52, 62]
+participation_rates: [1.0, 0.75, 0.5, 0.25]
+participation_sampling_seeds: [42, 52, 62]
+num_clients_total: 20
+main_protocol_result: outputs/hcr_main_protocol_pathmnist_labelskew.csv
+output_csv: outputs/hcr_partial_participation_pathmnist_results.csv

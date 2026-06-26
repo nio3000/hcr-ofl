@@ -1,0 +1,42 @@
+experiment:
+  name: pathmnist_feature_separable_resnet18
+
+dataset:
+  name: pathmnist
+  data_path: data/pathmnist.npz
+  download: false
+
+model:
+  backbone: resnet18
+  num_classes: 9
+  in_channels: 3
+  dropout: 0.2
+
+training:
+  epochs: 12
+  batch_size: 256
+  optimizer: AdamW
+  lr: 0.0001
+  weight_decay: 0.0001
+  seed: 42
+  eval_interval: 1
+  initialization: imagenet_resnet18
+  augment:
+    random_horizontal_flip: 0.5
+    random_rotation_degrees: 10
+
+loss:
+  ce_weight: 1.0
+  supcon_weight: 0.0
+  center_separation_weight: 0.05
+  l2_feature_for_metric_loss: true
+
+selection:
+  primary: val_o4_l2_acc
+  secondary: val_linear_probe_acc
+  tertiary: val_between_within_ratio
+
+output:
+  checkpoint_path: checkpoints/pathmnist_resnet18_feature_separable_encoder.pt
+  training_log: outputs/feature_separable_encoder_training_log.csv
+  summary: outputs/feature_separable_encoder_summary.csv

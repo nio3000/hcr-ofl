@@ -1,0 +1,28 @@
+stage: HCR-OFL-MAIN-PROTOCOL-R2
+description: Dataset-specific HCR-OFL main protocol configs.
+
+encoder_training_configs:
+  - configs/hcr/encoder_training/dermamnist_feature_separable_resnet18.yaml
+  - configs/hcr/encoder_training/organamnist_feature_separable_resnet18.yaml
+  - configs/hcr/encoder_training/cifar10_feature_separable_resnet18.yaml
+
+main_protocol_configs:
+  - configs/hcr/main_protocol/dermamnist_labelskew_hcr_l2_o4_feature_separable.yaml
+  - configs/hcr/main_protocol/organamnist_labelskew_hcr_l2_o4_feature_separable.yaml
+  - configs/hcr/main_protocol/cifar10_labelskew_hcr_l2_o4_feature_separable.yaml
+
+fixed_hcr_protocol:
+  method: HCR-OFL
+  algorithm: l2_o4_lda
+  feature_mode: l2
+  statistical_object: O4
+  covariance: shared
+  cov_shrinkage: 0.3
+  prior_temperature: 1.0
+  refinement_enabled: false
+  residual_reliability_enabled: false
+  weighted_stats_enabled: false
+
+run_policy:
+  run_now: false
+  created_for_manual_execution: true

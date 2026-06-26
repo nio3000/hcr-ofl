@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Communication-object complexity at $C=9$ and $d=512$.}
+\label{tab:hcr_communication_complexity_frozen}
+\begin{tabular}{llllll}
+\toprule
+Method/Object & Client message & Scalars & Example & Server training & Interpretation \\
+\midrule
+Param-FedAvg & full model parameters & $|\theta|$ & full model & yes & model upload baseline \\
+BaseOSFL & model-scale parameters + metadata & impl.-dependent & N/A & yes & implementation dependent \\
+O2 & counts + means & $C(1+d)$ & 4,617 & no & compact, often insufficient \\
+O3 & counts + means + diag vars & $C(1+2d)$ & 9,225 & no & modest growth \\
+O4 & counts + means + shared cov & $C(1+d)+d^2$ & 266,761 & no & stable operating point \\
+O5 & counts + means + class cov & $C(1+d+d^2)$ & 2,363,913 & no & heavier, not stronger than O4 \\
+\bottomrule
+\end{tabular}
+\end{table}

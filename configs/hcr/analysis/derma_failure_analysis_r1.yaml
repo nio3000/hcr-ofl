@@ -1,0 +1,55 @@
+stage: HCR-OFL-DERMA-FAILURE-ANALYSIS-R1
+
+inputs:
+  r1_encoder_summary: outputs/dermamnist_feature_separable_encoder_summary.csv
+  r2_encoder_summary: outputs/dermamnist_feature_separable_encoder_r2_summary.csv
+  r1_main_results: outputs/hcr_main_protocol_dermamnist_results.csv
+  r2_main_results: outputs/hcr_main_protocol_dermamnist_r2_results.csv
+  r1_checkpoint: checkpoints/dermamnist_resnet18_feature_separable_encoder.pt
+  r2_checkpoint: checkpoints/dermamnist_resnet18_feature_separable_encoder_r2.pt
+  r1_training_config: configs/hcr/encoder_training/dermamnist_feature_separable_resnet18.yaml
+  r2_training_config: configs/hcr/encoder_training/dermamnist_feature_separable_resnet18_r2.yaml
+
+dataset:
+  name: dermamnist
+  data_path: data/dermamnist.npz
+  num_classes: 7
+  split:
+    train: train
+    val: val
+    test: test
+
+protocol:
+  method: HCR-OFL
+  algorithm: l2_o4_lda
+  feature_mode: l2
+  statistical_object: O4
+  covariance: shared
+  cov_shrinkage: 0.3
+  prior_temperature: 1.0
+  refinement_enabled: false
+  residual_reliability_enabled: false
+  weighted_stats_enabled: false
+
+analysis:
+  compute_class_distribution: true
+  compute_per_class_metrics: true
+  compute_confusion_matrix: true
+  compare_r1_r2: true
+  compare_linear_probe_vs_o4_l2: true
+  compute_val_test_gap: true
+  compute_feature_geometry: true
+  compute_class_support_under_label_skew: true
+  seeds: [42, 52, 62]
+  clients: 20
+  alpha: 0.1
+
+outputs:
+  output_dir: outputs/derma_failure_analysis
+  report_md: docs/reports/HCR-OFL-DERMA-FAILURE-ANALYSIS-R1-report.md
+
+safety:
+  forbid_training: true
+  forbid_checkpoint_modification: true
+  forbid_test_selected_hyperparams: true
+  forbid_legacy_fields: true

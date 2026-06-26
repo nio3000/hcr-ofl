@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+conda-env/
+*.egg-info/
+
+# Data
+/data/
+/data1/
+/datasets/
+/raw_data/
+/processed_data/
+/external_data/
+
+# Checkpoints and models
+/checkpoints/
+/weights/
+/models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+
+# Experiment outputs
+/outputs/
+/runs/
+/logs/
+/wandb/
+/tensorboard/
+/tmp/
+/temp/
+
+# Large arrays
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# Local assistant / agent files
+.agents/
+Humanizer_zh.md
+headroom.txt
+
+# Local notes
+算法.md
+虚拟环境.txt
+运行.txt
+
+# System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# LaTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz

@@ -1,0 +1,183 @@
+experiment:
+  name: dermamnist_labelskew_hcr_l2_o4_feature_separable_r2_drw
+  stage: HCR-OFL-DERMA-R2-DRW
+  seeds: [42, 52, 62]
+  output_dir: outputs
+  output_file: hcr_main_protocol_dermamnist_r2_drw_results.csv
+  summary_file: hcr_main_protocol_dermamnist_r2_drw_summary.csv
+  output_source: derma_r2_drw_main_protocol
+
+method: HCR-OFL
+
+initialization:
+  checkpoint_path: checkpoints/dermamnist_resnet18_feature_separable_encoder_r2_drw.pt
+  encoder_name: dermamnist_feature_separable_resnet18_r2_drw
+  encoder_type: feature_separable
+  encoder_mode: frozen_nonoracle
+  encoder_is_oracle: false
+  uses_test_split: false
+  train_data_scope: train_only
+  checkpoint_selection: val_o4_l2_acc
+  initialization: imagenet_resnet18
+  strict: false
+  load_backbone_only: false
+  reset_classifier: false
+
+dataset:
+  name: dermamnist
+  split_type: label_skew
+  alpha: 0.1
+  num_clients: 20
+  data_path: data/dermamnist.npz
+  download: false
+  split:
+    train: train
+    val: val
+    test: test
+  input_channels: 3
+  num_classes: 7
+
+partition:
+  type: label_skew
+  alpha: 0.1
+  clients: 20
+  seeds: [42, 52, 62]
+
+model:
+  name: resnet18
+  backbone: resnet18
+  num_classes: 7
+  in_channels: 3
+  dropout: 0.2
+
+client_training:
+  skip_local_training: true
+  local_epochs: 0
+  batch_size: 256
+  lr: 0.0001
+  weight_decay: 0.0001
+  optimizer: adamw
+  momentum: 0.9
+  proximal_enabled: false
+  proximal_mu: 0.0
+  label_smoothing: 0.0
+  augmentation: false
+  random_horizontal_flip: 0.0
+  random_rotation: 0.0
+  color_jitter: 0.0
+  random_affine: 0.0
+  num_workers: 0
+
+calibration:
+  total_size: 500
+  train_ratio: 0.6
+  val_ratio: 0.4
+  batch_size: 256
+  eval_batch_size: 512
+  head_recovery_epochs: 8
+  lr: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.0
+  class_balanced_sampling: true
+
+encoder:
+  name: dermamnist_feature_separable_resnet18_r2_drw
+  type: feature_separable
+  checkpoint: checkpoints/dermamnist_resnet18_feature_separable_encoder_r2_drw.pt
+  backbone: resnet18
+  feature_dim: 512
+  frozen: true
+  is_oracle: false
+  uses_test_split: false
+  train_data_scope: train_only
+  checkpoint_selection: val_o4_l2_acc
+  initialization: imagenet_resnet18
+
+hcr:
+  enabled: true
+  algorithm: l2_o4_lda
+  feature_mode: l2
+  l2_eps: 1.0e-12
+  statistical_object: O4
+  covariance: shared
+  shrinkage: 0.3
+  cov_shrinkage: 0.3
+  prior_temperature: 1.0
+  residual_reliability_enabled: false
+  residual_reliability_mode: disabled_main_protocol
+  weighted_stats_enabled: false
+  refinement_enabled: false
+  refinement_type: disabled
+  validation_selection_enabled: false
+
+hybrid:
+  enabled: true
+  method_name: HCR-OFL
+  algorithm: l2_o4_lda
+  encoder_source: dermamnist_feature_separable_resnet18_r2_drw
+  encoder_mode: frozen_nonoracle
+  feature_mode: l2
+  l2_eps: 1.0e-12
+  statistical_object: O4
+  covariance_type: shared
+  residual_enabled: false
+  residual_reliability_mode: disabled_main_protocol
+  weighted_stats_enabled: false
+  skip_local_training: true
+  residual_scope: none
+  recoverability_use_calibration: false
+  recoverability_sample_power: 0.0
+  recoverability_direction_power: 0.0
+  recoverability_magnitude_power: 0.0
+  recoverability_calibration_power: 0.0
+  recoverability_min: 1.0
+  recoverability_max: 1.0
+  recoverability_eps: 1.0e-12
+  class_support_power: 0.0
+  class_support_min: 1.0
+  class_support_max: 1.0
+  compute_class_outer: true
+  covariance_mode: diag
+  covariance_shrinkage: 0.3
+  covariance_ridge: 0.001
+  covariance_max_condition: 100000.0
+  prior_mode: empirical
+  prior_temperature: 1.0
+  stats_batch_size: 512
+  num_workers: 0
+  refinement_enabled: false
+  virtual_head_enabled: false
+  calibration_head_enabled: false
+  refinement_validation_selection_enabled: false
+  validation_tau: 0.0
+  validation_acc_tau: 0.0
+  validation_macro_f1_tau: 0.0
+  validation_balanced_acc_tau: 0.0
+  validation_nll_epsilon: 0.05
+  use_ece_gate: false
+  validation_ece_zeta: 0.05
+
+metrics:
+  hard_score_components: [acc, macro_f1, balanced_acc]
+  include_precision_recall: true
+  include_auc: true
+  include_nll: true
+  include_ece: true
+
+evaluation:
+  metrics: [acc, macro_f1, balanced_acc, auc]
+  save_per_seed: true
+  save_summary: true
+
+logging:
+  include_run_metadata: true
+  include_config_hash: true
+  include_git_head: true
+  forbid_legacy_fields: true
+
+output:
+  dir: outputs
+  filename: hcr_main_protocol_dermamnist_r2_drw_results.csv
+  summary_filename: hcr_main_protocol_dermamnist_r2_drw_summary.csv
+  flat: true
+  save_diagnostics: true

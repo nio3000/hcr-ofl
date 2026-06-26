@@ -1,0 +1,5 @@
+object,mean_accuracy_across_tasks,task_variance,seed_variance_observed,alpha_sensitivity_observed,cov_condition_mean_observed,stability_label,source
+O2,51.458000000000006,19.330591558459872,,,,under-expressive,object hierarchy for O2/O3/O5 task variance; R2 final grid for O4 seed/alpha/covariance stability
+O3,51.718,19.73794366189143,,,,under-expressive,object hierarchy for O2/O3/O5 task variance; R2 final grid for O4 seed/alpha/covariance stability
+O4,74.818,10.370726589781452,0.0,0.0,1.1329836375578948,stable expressivity-estimability point,object hierarchy for O2/O3/O5 task variance; R2 final grid for O4 seed/alpha/covariance stability
+O5,49.763999999999996,19.230895194972074,,,,expressive but unstable/inefficient,object hierarchy for O2/O3/O5 task variance; R2 final grid for O4 seed/alpha/covariance stability

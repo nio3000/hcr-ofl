@@ -1,0 +1,6 @@
+| dataset | adopted encoder | linear probe | NCM | O4 raw | O4 L2 | HCR O4 L2 | main acc | main balanced acc | ratio | notes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PathMNIST | feature_separable_resnet18 | 0.9033426183844011 | 0.9045961002785515 | 0.8938718662952646 | 0.9043175487465182 | 0.9036211699164345 | 0.9036211699164345 | 0.8701593611231835 | 7.239941820361099 | Adopted frozen non-oracle encoder; main_protocol_acc is accuracy, not balanced accuracy. |
+| OrganAMNIST | organamnist_feature_separable_resnet18 | 0.9399257509281134 | 0.9395882551468107 | 0.9359883001462481 | 0.9396445044436944 | 0.940038249521881 | 0.940038249521881 | 0.9328290625378692 | 12.686588488193824 | Adopted frozen non-oracle encoder; main_protocol_acc is accuracy, not balanced accuracy. |
+| CIFAR-10 | cifar10_feature_separable_resnet18 | 0.9328 | 0.9317 | 0.9281 | 0.9318 | 0.9311 | 0.9311 | 0.9310999999999998 | 10.101608078984006 | Adopted frozen non-oracle encoder; main_protocol_acc is accuracy, not balanced accuracy. |
+| DermaMNIST | dermamnist_feature_separable_resnet18_r2_drw_switch60_fair | 0.7765586034912718 | 0.7865336658354115 | 0.774064837905237 | 0.7860349127182045 | 0.7840399002493765 | 0.7840399002493765 | 0.6354306950062512 | 2.371308400961157 | Adopted frozen non-oracle encoder; main_protocol_acc is accuracy, not balanced accuracy. |

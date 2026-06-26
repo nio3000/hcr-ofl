@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Statistical-object ablation freeze. O4 uses the current frozen HCR-OFL main-protocol result; O2, O3, and O5 are reported as unavailable when no same-protocol reference artifact is present.}
+\label{tab:hcr-object-ablation-frozen}
+\begin{tabular}{lllrrrrl}
+\toprule
+Object & Communication object & Reconstruction & PathMNIST & DermaMNIST & OrganAMNIST & CIFAR-10 & Interpretation \\
+\midrule
+O2 & counts + means & NCM / linear & N/A & N/A & N/A & N/A & reference not found \\
+O3 & counts + means + diag vars & diagonal Gaussian & N/A & N/A & N/A & N/A & reference not found \\
+O4 & counts + means + shared cov & L2 shared covariance & 90.36 & 78.40 & 94.00 & 93.11 & stable operating point \\
+O5 & counts + means + class cov & class-wise covariance & N/A & N/A & N/A & N/A & heavier object; reference not found \\
+\bottomrule
+\end{tabular}
+\end{table}

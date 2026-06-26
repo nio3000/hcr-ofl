@@ -1,0 +1,120 @@
+experiment:
+  name: pathmnist_labelskew_hcr_oracle_upper_bound
+  seeds: [42, 52, 62]
+  synthetic_seed: 42
+
+initialization:
+  checkpoint_path: "checkpoints/pathmnist_resnet18_oracle_encoder.pt"
+  strict: false
+  load_backbone_only: false
+  reset_classifier: false
+
+dataset:
+  name: pathmnist
+  split_type: label_skew
+  alpha: 0.1
+  num_clients: 20
+  data_path: data/pathmnist.npz
+  download: false
+
+model:
+  name: resnet18
+  num_classes: 9
+  in_channels: 3
+  dropout: 0.4
+
+client_training:
+  skip_local_training: true
+  local_epochs: 0
+  batch_size: 256
+  lr: 0.0001
+  weight_decay: 0.0001
+  optimizer: adamw
+  momentum: 0.9
+  proximal_enabled: false
+  proximal_mu: 0.0
+  label_smoothing: 0.0
+  augmentation: false
+  random_horizontal_flip: 0.0
+  random_rotation: 0.0
+  color_jitter: 0.0
+  random_affine: 0.0
+  num_workers: 0
+
+calibration:
+  total_size: 500
+  train_ratio: 0.6
+  val_ratio: 0.4
+  batch_size: 256
+  eval_batch_size: 512
+  head_recovery_epochs: 8
+  lr: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.0
+  class_balanced_sampling: true
+
+hcr:
+  enabled: true
+
+hybrid:
+  enabled: true
+  method_name: HCR-OFL
+  encoder_source: centralized_oracle_upper_bound
+  residual_enabled: false
+  skip_local_training: true
+  residual_scope: none
+  recoverability_use_calibration: false
+  recoverability_sample_power: 0.0
+  recoverability_direction_power: 0.0
+  recoverability_magnitude_power: 0.0
+  recoverability_calibration_power: 0.0
+  recoverability_min: 1.0
+  recoverability_max: 1.0
+  recoverability_eps: 0.000000000001
+  class_support_power: 0.0
+  class_support_min: 1.0
+  class_support_max: 1.0
+  compute_class_outer: true
+  covariance_mode: diag
+  covariance_shrinkage: 0.1
+  covariance_ridge: 0.001
+  covariance_max_condition: 100000.0
+  prior_mode: empirical
+  prior_temperature: 1.0
+  stats_batch_size: 512
+  num_workers: 0
+  virtual_head_enabled: true
+  synthetic_per_class: 256
+  synthetic_covariance_mode: diag
+  synthetic_covariance_scale: 1.0
+  virtual_head_epochs: 30
+  virtual_batch_size: 512
+  virtual_lr: 0.001
+  virtual_weight_decay: 0.0001
+  virtual_l2_to_boundary: 0.001
+  virtual_label_smoothing: 0.0
+  calibration_head_enabled: true
+  calibration_head_epochs: 8
+  calibration_head_lr: 0.001
+  calibration_head_weight_decay: 0.0001
+  calibration_l2_to_boundary: 0.001
+  refinement_validation_selection_enabled: true
+  validation_tau: 0.0
+  validation_acc_tau: 0.0
+  validation_macro_f1_tau: 0.0
+  validation_balanced_acc_tau: 0.0
+  validation_nll_epsilon: 0.05
+  use_ece_gate: false
+  validation_ece_zeta: 0.05
+
+metrics:
+  hard_score_components: [acc, macro_f1, balanced_acc]
+  include_precision_recall: true
+  include_auc: true
+  include_nll: true
+  include_ece: true
+
+output:
+  dir: outputs/hcr
+  filename: results_hcr.csv
+  save_diagnostics: true

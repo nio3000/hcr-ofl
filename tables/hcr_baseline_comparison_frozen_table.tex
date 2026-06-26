@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Baseline comparison freeze. Reference baselines are internal diagnostic results under a separate statistical-object protocol; HCR-OFL is the current frozen main protocol.}
+\label{tab:hcr_baseline_comparison_frozen}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Dataset & Partition & FedAvg & BaseOSFL & O2 & O3 & O4-base & O4-final & O5 & HCR-OFL & Best ref. & Gain \\
+\midrule
+PathMNIST & label skew & 44.47 & 74.70 & 66.95 & 64.84 & 80.02 & 80.19 & 60.05 & 90.36 & 80.19 & +10.17 \\
+PathMNIST & quantity skew & 87.63 & 79.05 & 66.99 & 64.84 & 80.06 & 80.20 & 60.02 & 90.36 & 87.63 & +2.73 \\
+DermaMNIST & label skew & 66.88 & 70.89 & 32.68 & 23.86 & 73.75 & 73.78 & 32.83 & 78.40 & 73.78 & +4.62 \\
+OrganAMNIST & label skew & 54.10 & 67.55 & 62.45 & 67.30 & 82.69 & 82.69 & 70.04 & 94.00 & 82.69 & +11.31 \\
+CIFAR-10 & label skew & 10.00 & 34.56 & 28.22 & 37.75 & 57.26 & 57.23 & 25.88 & 93.11 & 57.26 & +35.85 \\
+\bottomrule
+\end{tabular}
+\end{table}

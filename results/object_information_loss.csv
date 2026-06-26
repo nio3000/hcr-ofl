@@ -1,0 +1,5 @@
+object,mu_reconstruction_error,covariance_reconstruction_error,centralized_boundary_deviation,information_loss_score,covariance_instability,n_conditions,source
+O2,1.2879235042362834e-07,22.59637119205896,2162.6554268979357,2185.252798218787,1.0,80,"recomputed from frozen encoder train features, Dirichlet partitions, and centralized/federated object statistics"
+O3,1.2879235042362834e-07,0.007067055983255174,915.3257341828621,915.3339368493441,1.1354817064030243,80,"recomputed from frozen encoder train features, Dirichlet partitions, and centralized/federated object statistics"
+O4,1.2879235042362834e-07,1.3164183878037627e-08,0.00020052132162249166,0.00423836007959293,4.037696801436137,80,"recomputed from frozen encoder train features, Dirichlet partitions, and centralized/federated object statistics"
+O5,1.2879235042362834e-07,0.007243803005231539,942.369917618776,942.3943947247125,17.233174138951096,80,"recomputed from frozen encoder train features, Dirichlet partitions, and centralized/federated object statistics"

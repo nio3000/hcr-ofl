@@ -1,0 +1,91 @@
+experiment:
+  name: dermamnist_feature_separable_resnet34_r3
+  stage: HCR-OFL-DERMA-ENCODER-R3
+  output_dir: outputs
+  training_log: dermamnist_feature_separable_encoder_r3_training_log.csv
+  summary_file: dermamnist_feature_separable_encoder_r3_summary.csv
+
+dataset:
+  name: dermamnist
+  data_path: data/dermamnist.npz
+  download: false
+  split:
+    train: train
+    val: val
+    test: test
+  input_channels: 3
+  num_classes: 7
+  image_size: 64
+
+model:
+  backbone: resnet34
+  num_classes: 7
+  in_channels: 3
+  dropout: 0.2
+
+encoder:
+  name: dermamnist_feature_separable_resnet34_r3
+  backbone: resnet34
+  feature_dim: 512
+  initialization: imagenet_resnet34
+  checkpoint_out: checkpoints/dermamnist_resnet34_feature_separable_encoder_r3.pt
+  is_oracle: false
+  uses_test_split: false
+  train_data_scope: train_only
+  checkpoint_selection: val_o4_l2_acc
+
+training:
+  epochs: 100
+  batch_size: 128
+  optimizer: AdamW
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  seed: 42
+  initialization: imagenet_resnet34
+  class_balanced_sampler: true
+  weighted_ce: true
+  focal_loss_enabled: false
+  augment:
+    random_horizontal_flip: 0.5
+    random_vertical_flip: 0.2
+    random_rotation_degrees: 20
+    color_jitter:
+      brightness: 0.20
+      contrast: 0.20
+      saturation: 0.15
+      hue: 0.03
+    random_resized_crop:
+      enabled: true
+      scale: [0.8, 1.0]
+      ratio: [0.9, 1.1]
+
+loss:
+  ce_weight: 1.0
+  class_balanced_ce: true
+  supcon_weight: 0.2
+  supcon_temperature: 0.07
+  l2_feature_for_metric_loss: true
+  center_separation_weight: 0.05
+  prototype_balance_weight: 0.05
+  angular_margin_enabled: true
+  angular_margin_type: cosface
+  angular_margin_m: 0.20
+  angular_margin_s: 24.0
+
+validation:
+  primary_metric: val_o4_l2_acc
+  secondary_metric: val_balanced_acc
+  tertiary_metric: val_between_within_ratio
+  evaluate_every_epoch: true
+  save_best_only: true
+
+logging:
+  include_run_metadata: true
+  include_config_hash: true
+  include_git_head: true
+  forbid_legacy_fields: true
+
+output:
+  checkpoint_path: checkpoints/dermamnist_resnet34_feature_separable_encoder_r3.pt
+  training_log: outputs/dermamnist_feature_separable_encoder_r3_training_log.csv
+  summary: outputs/dermamnist_feature_separable_encoder_r3_summary.csv

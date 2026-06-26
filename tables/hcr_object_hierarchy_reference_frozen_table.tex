@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Object hierarchy reference freeze. Values are Internal statistical-object diagnostics, not current HCR-OFL main-protocol results.}
+\label{tab:hcr_object_hierarchy_reference_frozen}
+\begin{tabular}{lllrrrrr}
+\toprule
+Object & Communication object & Server reconstruction & Path-LS & Path-QS & Derma-LS & Organ-LS & CIFAR10-LS \\
+\midrule
+O2/NCM & counts + means & nearest class mean & 66.95 & 66.99 & 32.68 & 62.45 & 28.22 \\
+O3/Diag-G & counts + means + diag vars & diagonal Gaussian & 64.84 & 64.84 & 23.86 & 67.30 & 37.75 \\
+O4-base & counts + means + shared cov & shared-cov Gaussian & 80.02 & 80.06 & 73.75 & 82.69 & 57.26 \\
+O4-final & counts + means + shared cov & final shared-cov Gaussian & 80.19 & 80.20 & 73.78 & 82.69 & 57.23 \\
+O5/QDA & counts + means + class cov & class-wise covariance & 60.05 & 60.02 & 32.83 & 70.04 & 25.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
